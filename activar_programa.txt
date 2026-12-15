@@ -1,0 +1,71 @@
+==============================================================
+ MAILRADAR (Gratzer) - INSTRUCCIONES PARA INSTALAR Y EJECUTAR
+==============================================================
+
+REQUISITOS
+- Windows con Python 3 instalado (se recomienda 3.10 o superior).
+  Para verificar, abre CMD o PowerShell y escribe:
+
+      python --version
+
+  (Si no lo reconoce, prueba con:  py --version  y usa "py" en lugar de "python" en los comandos de abajo.)
+- Conexion a internet (el programa consulta la API de Gemini).
+- Una API key de Gemini (gratis): https://aistudio.google.com/apikey
+
+
+LIBRERIAS NECESARIAS (estan en requirements.txt)
+- google-genai : comunicacion con la API de Gemini
+- questionary  : menu interactivo con flechas
+- colorama     : colores en la terminal
+- time         : viene incluida en Python, NO se instala
+
+
+PASO 1 - ABRIR LA CARPETA DEL PROYECTO
+Descarga el repositorio de GitHub (boton "Code" > "Download ZIP"), descomprimelo,
+abre CMD o PowerShell y entra a la carpeta. Ejemplo (cambia la ruta por la tuya):
+
+      cd C:\Users\TuUsuario\Downloads\gratzer
+
+
+PASO 2 - PONER TU API KEY (OBLIGATORIO)
+Abre el archivo mailradar.py con el Bloc de notas o con tu editor y busca esta linea:
+
+      API_KEY = "AQUI_VA_TU_API_KEY"
+
+Reemplaza AQUI_VA_TU_API_KEY por tu propia clave, dejando las comillas. Ejemplo:
+
+      API_KEY = "tu_clave_real_aqui"
+
+Guarda el archivo. (Por seguridad, la clave del autor fue retirada del codigo.)
+
+
+PASO 3 - INSTALAR LAS LIBRERIAS (copiar y pegar)
+
+      python -m pip install -r requirements.txt
+
+Si prefieres instalarlas una por una:
+
+      python -m pip install google-genai questionary colorama
+
+
+PASO 4 - EJECUTAR EL PROGRAMA (copiar y pegar)
+
+      python mailradar.py
+
+
+USO DEL MENU
+- Usa las flechas del teclado (arriba/abajo) y presiona Enter.
+- Opciones: Agregar correo / Clasificar correos / Ver bandejas / Salir.
+- Recomendacion: elige primero "Clasificar correos" (ya hay 4 correos de ejemplo)
+  y luego "Ver bandejas" para ver el resultado.
+
+
+SOLUCION DE PROBLEMAS
+- "python no se reconoce como comando": prueba con "py" o reinstala Python
+  marcando la casilla "Add Python to PATH".
+- "No module named ...": repite el PASO 3.
+- Sale "gemini ocupado, reintentando...": revisa tu conexion a internet y que
+  la API key este bien copiada (sin espacios extra). El programa reintenta 3 veces
+  y, si no puede clasificar, deja el correo en "REVISAR A MANO".
+- Si el menu con flechas no responde, ejecuta el programa desde CMD o PowerShell
+  (no desde el boton de "Run" de algunos editores).
